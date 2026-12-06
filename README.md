@@ -69,6 +69,8 @@ O script entra em `src/`, gera os ícones PNG (192, 512, maskable e apple-touch)
 
 O Forjinha funciona sem chave, mas nesse caso só responde com o texto das fichas de exercício. Para ativar as respostas do Gemini, crie uma chave no Google AI Studio e cadastre a variável `GEMINI_API_KEY` no projeto da Vercel. O passo a passo completo está em [docs/forjinha.md](docs/forjinha.md#passo-a-passo-chave-do-gemini).
 
+O modelo padrão é `gemini-3.5-flash-lite`, que funciona com chaves novas do AI Studio (o `gemini-2.5-flash` só atende contas que já usavam a família 2.5). Para trocar, cadastre a variável opcional `GEMINI_MODEL` na Vercel.
+
 ## Referências de design
 
 Mantive as cores e as fontes próprias do Forja. As referências abaixo entraram como critério, não como estilo copiado:
