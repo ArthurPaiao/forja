@@ -117,3 +117,33 @@ test('API: só POST e só logado', async () => {
   await handler({ method: 'POST', headers: {}, body: { question: 'oi' } }, r2);
   assert.equal(r2.statusCode, 401);
 });
+
+test('cross over escrito separado acha o crucifixo e manda vídeo', () => {
+  const { comVideo } = pickFichas({ question: 'como faço o cross over na polia?', history: [] });
+  assert.equal(comVideo[0] && comVideo[0].id, 'crucifixo');
+});
+
+test('pergunta de seguimento pega o exercício do histórico para o vídeo', () => {
+  const history = [
+    { role: 'user', text: 'como faço o cross over?' },
+    { role: 'model', text: 'Puxe os cabos à frente do peito.' }
+  ];
+  const { comVideo } = pickFichas({ question: 'Tem um vídeo mostrando isso?', history });
+  assert.equal(comVideo[0] && comVideo[0].id, 'crucifixo');
+});
+
+test('sem vídeo, o prompt avisa o modelo para não prometer vídeo', async () => {
+  let enviado = '';
+  const f = async (url, init) => { enviado = init.body; return { ok: true, status: 200, json: async () => geminiOk('ok') }; };
+  const out = await answer(validate({ question: 'quanto descanso entre as séries?' }).value, { apiKey: 'k', fetchImpl: f });
+  assert.deepEqual(out.exercicios, []);
+  assert.match(enviado, /Nenhum vídeo vai aparecer/);
+  const out2 = await answer(validate({ question: 'como fazer stiff?' }).value, { apiKey: 'k', fetchImpl: f });
+  assert.equal(out2.exercicios[0].id, 'stiff');
+  assert.match(enviado, /vídeo de: Stiff/);
+});
+
+test('não manda vídeo de exercício que só apareceu de carona na busca', () => {
+  const { comVideo } = pickFichas({ question: 'cross over na polia alta', history: [] });
+  assert.deepEqual(comVideo.map((e) => e.id), ['crucifixo']);
+});

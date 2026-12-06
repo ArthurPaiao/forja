@@ -57,14 +57,27 @@ function makeRateLimiter(opts = RATE) {
   };
 }
 
-/** escolhe as fichas: o exercício tocado no app vem primeiro, depois a busca */
+/**
+ * escolhe as fichas: o exercício tocado no app vem primeiro, depois a busca.
+ * Numa pergunta de seguimento ("tem vídeo disso?") a pergunta não cita o exercício,
+ * então a busca volta pelas últimas perguntas do usuário no histórico.
+ */
 function pickFichas(q) {
   const tapped = q.exercicio ? matchExercise(q.exercicio) : null;
-  const found = search((q.exercicio ? q.exercicio + ' ' : '') + q.question, { k: 3 });
+  let found = search((q.exercicio ? q.exercicio + ' ' : '') + q.question, { k: 3 });
+  if (!tapped && !found.some((r) => r.score >= VIDEO_SCORE)) {
+    const anteriores = (q.history || []).filter((m) => m.role === 'user').reverse();
+    for (const m of anteriores) {
+      const r = search(m.text, { k: 3 });
+      if (r.some((x) => x.score >= VIDEO_SCORE)) { found = r; break; }
+    }
+  }
   const fichas = [];
   if (tapped) fichas.push(tapped);
   found.forEach((r) => { if (!fichas.includes(r.doc)) fichas.push(r.doc); });
-  const comVideo = tapped ? [tapped] : found.filter((r) => r.score >= VIDEO_SCORE).slice(0, 2).map((r) => r.doc);
+  /* segundo vídeo só se a ficha estiver quase empatada com a primeira, para não mostrar vídeo de outro exercício */
+  const topo = found.length ? found[0].score : 0;
+  const comVideo = tapped ? [tapped] : found.filter((r) => r.score >= VIDEO_SCORE && r.score >= topo * 0.7).slice(0, 2).map((r) => r.doc);
   return { fichas: fichas.slice(0, 3), comVideo };
 }
 
@@ -97,7 +110,7 @@ async function answer(q, deps = {}) {
       model: deps.model || DEFAULT_MODEL,
       system: SYSTEM,
       history: q.history,
-      userTurn: buildUserTurn({ question: q.question, perfil: q.perfil, fichas }),
+      userTurn: buildUserTurn({ question: q.question, perfil: q.perfil, fichas, videos: comVideo.map((e) => e.nome) }),
       fetchImpl: deps.fetchImpl
     });
     return { answer: text, fonte: 'gemini', exercicios };
