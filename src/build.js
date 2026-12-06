@@ -50,6 +50,14 @@ function icon(size, pad) {
   return png(size, size, buf);
 }
 
+// Deploy pela API do Vercel: o index.html pode chegar dividido em parts/p00.txt, p01.txt...
+// (cada chamada aceita um arquivo pequeno). Se a pasta existir, junta as partes antes de copiar.
+const partsDir = path.join(__dirname, 'parts');
+if (fs.existsSync(partsDir)) {
+  const parts = fs.readdirSync(partsDir).filter((f) => /^p\d+\.txt$/.test(f)).sort();
+  fs.writeFileSync(path.join(__dirname, 'index.html'), Buffer.concat(parts.map((f) => fs.readFileSync(path.join(partsDir, f)))));
+}
+
 const out = path.join(process.cwd(), 'public');
 fs.mkdirSync(out, { recursive: true });
 const files = [];
