@@ -40,6 +40,8 @@ test('matchExercise escolhe o apelido mais específico', () => {
   assert.equal(matchExercise('Crucifixo inverso no peck deck').id, 'crucifixo-inverso');
   assert.equal(matchExercise('Agachamento búlgaro com halteres').id, 'agachamento-bulgaro');
   assert.equal(matchExercise('Panturrilha sentada').id, 'panturrilha-sentado');
+  assert.equal(matchExercise('Agachamento livre').id, 'agachamento-livre');
+  assert.equal(matchExercise('Agachamento goblet').id, 'agachamento');
   assert.equal(matchExercise('Café da manhã'), null);
 });
 
@@ -53,7 +55,8 @@ test('a busca acha o exercício certo pela pergunta', () => {
     ['qual o jeito certo de fazer hip thrust', 'elevacao-pelvica'],
     ['meu joelho entra no agachamento búlgaro', 'agachamento-bulgaro'],
     ['tríceps na corda, cotovelo abre muito', 'triceps-polia'],
-    ['dicas pra puxada frontal', 'puxada']
+    ['dicas pra puxada frontal', 'puxada'],
+    ['como faço o agachamento livre certo?', 'agachamento-livre']
   ];
   for (const [q, id] of casos) assert.equal(search(q)[0] && search(q)[0].doc.id, id, q);
 });
