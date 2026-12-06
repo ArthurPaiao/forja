@@ -408,6 +408,23 @@
       "youtubeId": null
     },
     {
+      "id": "agachamento-livre",
+      "nome": "Agachamento livre com barra",
+      "aliases": ["agachamento livre com barra", "agachamento livre", "agachamento com barra", "back squat"],
+      "musculos": "quadríceps, glúteos, posterior da coxa e lombar",
+      "execucao": [
+        "Ajuste o suporte na altura do meio do peito e encaixe a barra no alto das costas, sobre o trapézio, nunca no pescoço.",
+        "Segure a barra um pouco além da largura dos ombros, tire do suporte e dê dois ou três passos para trás.",
+        "Pés na largura dos ombros, pontas levemente para fora; puxe o ar e firme o abdômen antes de descer.",
+        "Desça levando o quadril para trás e para baixo, com os joelhos na direção das pontas dos pés e o peito alto.",
+        "Desça até onde mantiver a coluna neutra e suba empurrando o chão com o pé inteiro, soltando o ar no fim da subida."
+      ],
+      "erros": ["Joelhos entrando para dentro na subida.", "Tirar os calcanhares do chão.", "Arredondar a lombar no fundo.", "Deixar o tronco cair à frente na subida."],
+      "dica": "Use as travas de segurança do suporte na altura do fundo do seu agachamento e aumente a carga aos poucos.",
+      "busca": "agachamento livre com barra execução correta",
+      "youtubeId": null
+    },
+    {
       "id": "agachamento-bulgaro",
       "nome": "Agachamento búlgaro",
       "aliases": ["agachamento bulgaro", "afundo bulgaro", "bulgaro"],
