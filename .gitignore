@@ -3,3 +3,5 @@ src/public/
 .env
 .env.*
 .vercel
+!.env.example
+src/parts/
