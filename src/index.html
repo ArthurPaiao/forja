@@ -998,6 +998,9 @@ function authCall(path,body){
     .then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.msg||j.error_description||j.message||('Erro '+r.status));return j;});});
 }
 function refreshSess(){
+  /* outra aba (ou o app instalado) pode ter renovado a sessão: usa a mais nova em vez de gastar um refresh_token já usado */
+  try{var s=JSON.parse(localStorage.getItem(SBK)||'null');if(s&&sess&&s.refresh_token!==sess.refresh_token&&s.expires_at-60>Date.now()/1000){sess=s;return Promise.resolve();}}catch(x){}
+  if(!sess)return Promise.reject(new Error('sem sessão'));
   return authCall('token?grant_type=refresh_token',{refresh_token:sess.refresh_token}).then(saveSess,function(e){
     if(/invalid|expired|not found|already used/i.test(String(e&&e.message))){sess=null;ref=null;try{localStorage.removeItem(SBK);}catch(x){}setStatus('Sessão expirada. Entre de novo.');}
     throw e;
@@ -2644,8 +2647,16 @@ function sendChat(q,ex){
   chat.busy=true;paintChat();
   var pid=DB.cur;
   var body=JSON.stringify({question:q,exercicio:ex||'',perfil:perfilTxt(),history:prev});
-  var call=function(){
+  var go=function(){
+    if(!sess)return Promise.reject(new Error('sem sessão'));
     return fetch('/api/forjinha',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+sess.access_token},body:body});
+  };
+  /* rede do celular oscila: uma falha de rede (TypeError) ganha mais uma tentativa */
+  var call=function(){
+    return go().catch(function(e){
+      if(!(e instanceof TypeError))throw e;
+      return new Promise(function(ok){setTimeout(ok,1500);}).then(go);
+    });
   };
   var pre=sess.expires_at-60<Date.now()/1000?refreshSess():Promise.resolve();
   pre.then(call).then(function(r){
@@ -2662,7 +2673,10 @@ function sendChat(q,ex){
     pushMsg({role:'model',text:j.answer,aviso:j.aviso||null,ex:Array.isArray(j.exercicios)?j.exercicios.slice(0,2):[]});
   },function(e){
     if(DB.cur!==pid)return;
-    pushMsg({role:'model',text:(e&&/Muitas|Não consegui/.test(e.message))?e.message:'Sem conexão com o Forjinha agora. Tente de novo.'});
+    var txt=(e&&/Muitas|Não consegui/.test(e.message))?e.message
+      :!sess?'Sua sessão expirou. Entre de novo pelo ícone do perfil, lá em cima, e me pergunte de novo.'
+      :'Sem conexão com o Forjinha agora. Tente de novo.';
+    pushMsg({role:'model',text:txt});
   }).then(function(){chat.busy=false;paintChat();});
 }
 function askForjinha(q,ex){openSheet('chat');sendChat(q,ex);}
