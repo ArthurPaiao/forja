@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    {"source": "/:path*", "has": [{"type": "host", "value": "diario-treino-phi.vercel.app"}], "destination": "https://meu-forja.vercel.app/:path*", "permanent": false},
+    {"source": "/:path*", "has": [{"type": "host", "value": "diario-treino-arthur-paiao.vercel.app"}], "destination": "https://meu-forja.vercel.app/:path*", "permanent": false}
+  ]
+}
