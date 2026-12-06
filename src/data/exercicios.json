@@ -1,0 +1,625 @@
+{
+  "versao": 1,
+  "nota": "Base de conhecimento do Forjinha. Cada exercício do app aponta para uma destas fichas pelos aliases (o alias mais longo contido no nome vence). Para trocar a busca do YouTube por um vídeo escolhido, preencha youtubeId com o ID do vídeo (o trecho depois de v= no link).",
+  "exercicios": [
+    {
+      "id": "supino-reto",
+      "nome": "Supino reto",
+      "aliases": ["supino reto", "supino com halteres", "supino na maquina", "supino"],
+      "musculos": "peitoral, tríceps e parte da frente do ombro",
+      "execucao": [
+        "Deite no banco com os pés firmes no chão e as escápulas puxadas para trás e para baixo.",
+        "Desça o peso de forma controlada até a linha do meio do peito, com os cotovelos uns 45 graus afastados do tronco.",
+        "Empurre de volta até quase estender os braços, sem perder a posição das escápulas."
+      ],
+      "erros": ["Abrir os cotovelos a 90 graus, o que sobrecarrega o ombro.", "Tirar o quadril do banco para empurrar.", "Quicar o peso no peito."],
+      "dica": "Com halteres, desça até sentir um bom alongamento no peito, sem forçar o ombro.",
+      "busca": "supino reto execução correta",
+      "youtubeId": null
+    },
+    {
+      "id": "supino-inclinado",
+      "nome": "Supino inclinado",
+      "aliases": ["supino inclinado"],
+      "musculos": "parte de cima do peitoral e frente do ombro",
+      "execucao": [
+        "Ajuste o banco entre 30 e 45 graus e apoie bem as costas e o quadril.",
+        "Desça o peso até a parte de cima do peito, com os cotovelos levemente para baixo.",
+        "Empurre para cima e um pouco para trás, sem bater os halteres no topo."
+      ],
+      "erros": ["Banco inclinado demais, que joga o trabalho para o ombro.", "Arquear demais a lombar."],
+      "dica": "Pense em levar o peito em direção ao peso, mantendo as escápulas encaixadas.",
+      "busca": "supino inclinado execução correta",
+      "youtubeId": null
+    },
+    {
+      "id": "crucifixo",
+      "nome": "Crucifixo, voador e crossover",
+      "aliases": ["crucifixo no cabo", "peck deck", "voador", "fly na maquina", "crossover", "crucifixo"],
+      "musculos": "peitoral",
+      "execucao": [
+        "Mantenha os cotovelos levemente flexionados durante todo o movimento.",
+        "Abra os braços de forma controlada até sentir o alongamento no peito.",
+        "Feche os braços como se fosse abraçar uma árvore, apertando o peito no final."
+      ],
+      "erros": ["Dobrar e esticar os cotovelos, virando um supino.", "Abrir demais e forçar o ombro.", "Usar impulso do tronco."],
+      "dica": "No crossover, mudar a altura da polia muda a região do peito: polia alta foca a parte de baixo, polia baixa a de cima.",
+      "busca": "crucifixo peck deck crossover execução correta",
+      "youtubeId": null
+    },
+    {
+      "id": "flexao",
+      "nome": "Flexão de braço",
+      "aliases": ["flexao com as maos elevadas", "flexao de braco", "flexao"],
+      "musculos": "peitoral, tríceps, ombro e abdômen",
+      "execucao": [
+        "Apoie as mãos um pouco mais abertas que os ombros (num banco, se for a versão elevada).",
+        "Contraia abdômen e glúteos para o corpo ficar reto da cabeça aos pés.",
+        "Desça o peito até perto do apoio e empurre de volta."
+      ],
+      "erros": ["Deixar o quadril cair.", "Abrir os cotovelos a 90 graus."],
+      "dica": "Quanto mais alto o apoio das mãos, mais fácil. Baixe o apoio aos poucos para progredir.",
+      "busca": "flexão de braço inclinada execução correta",
+      "youtubeId": null
+    },
+    {
+      "id": "puxada",
+      "nome": "Puxada na polia (frontal, supinada ou triângulo)",
+      "aliases": ["puxada frontal", "puxada aberta", "puxada com pegada aberta", "puxada supinada", "puxada com pegada neutra", "triangulo", "puxada"],
+      "musculos": "costas (dorsal) e bíceps",
+      "execucao": [
+        "Sente com as coxas presas no apoio e segure a barra na pegada indicada.",
+        "Incline o tronco um pouco para trás e puxe a barra até a parte de cima do peito, levando os cotovelos para baixo.",
+        "Suba controlando até estender os braços e sentir as costas alongarem."
+      ],
+      "erros": ["Puxar a barra atrás da nuca.", "Balançar o tronco para trás para roubar.", "Puxar só com os braços, sem descer as escápulas."],
+      "dica": "Pense em levar os cotovelos ao bolso da calça. A pegada supinada e o triângulo pedem mais bíceps.",
+      "busca": "puxada frontal polia execução correta",
+      "youtubeId": null
+    },
+    {
+      "id": "barra-fixa-assistida",
+      "nome": "Barra fixa assistida",
+      "aliases": ["barra fixa"],
+      "musculos": "costas (dorsal) e bíceps",
+      "execucao": [
+        "Na máquina, quanto mais peso de assistência, mais fácil fica.",
+        "Segure a barra, desça as escápulas e puxe até o queixo passar da barra.",
+        "Desça devagar até quase estender os braços."
+      ],
+      "erros": ["Encolher os ombros perto das orelhas.", "Fazer só meia repetição."],
+      "dica": "Diminua a assistência aos poucos, quando completar as repetições com folga.",
+      "busca": "barra fixa assistida máquina execução",
+      "youtubeId": null
+    },
+    {
+      "id": "remada-baixa",
+      "nome": "Remada baixa",
+      "aliases": ["remada baixa"],
+      "musculos": "meio das costas, dorsal e bíceps",
+      "execucao": [
+        "Sente com o peito alto e os joelhos levemente dobrados.",
+        "Puxe o pegador em direção ao umbigo, levando os cotovelos para trás e juntando as escápulas.",
+        "Volte controlando até sentir as costas alongarem, sem curvar a lombar."
+      ],
+      "erros": ["Jogar o tronco para trás a cada repetição.", "Arredondar a lombar na volta."],
+      "dica": "Na versão unilateral, gire levemente o tronco no final para alongar mais.",
+      "busca": "remada baixa sentado execução correta",
+      "youtubeId": null
+    },
+    {
+      "id": "remada-curvada",
+      "nome": "Remada curvada, cavalinho e T-bar",
+      "aliases": ["remada curvada", "remada cavalinho", "remada t-bar", "t-bar"],
+      "musculos": "meio das costas, dorsal e lombar (estabilização)",
+      "execucao": [
+        "Dobre o quadril para trás com os joelhos levemente flexionados e a coluna neutra.",
+        "Puxe o peso em direção à barriga, levando os cotovelos para trás.",
+        "Desça controlando sem perder a posição do tronco."
+      ],
+      "erros": ["Arredondar a lombar.", "Levantar o tronco a cada repetição para ajudar."],
+      "dica": "Se a lombar cansar antes das costas, prefira a versão com apoio no peito.",
+      "busca": "remada curvada execução correta",
+      "youtubeId": null
+    },
+    {
+      "id": "remada-maquina",
+      "nome": "Remada na máquina",
+      "aliases": ["remada na maquina", "apoio no peito"],
+      "musculos": "meio das costas e dorsal",
+      "execucao": [
+        "Ajuste o banco para o pegador ficar na altura do meio do peito.",
+        "Com o peito apoiado, puxe levando os cotovelos para trás e juntando as escápulas.",
+        "Volte devagar até alongar as costas."
+      ],
+      "erros": ["Tirar o peito do apoio para puxar.", "Encolher os ombros."],
+      "busca": "remada máquina apoio no peito execução",
+      "youtubeId": null
+    },
+    {
+      "id": "serrote",
+      "nome": "Remada unilateral com halter (serrote)",
+      "aliases": ["serrote", "remada unilateral com halter"],
+      "musculos": "dorsal e meio das costas",
+      "execucao": [
+        "Apoie um joelho e uma mão no banco, com as costas retas.",
+        "Puxe o halter em direção ao quadril, mantendo o cotovelo perto do corpo.",
+        "Desça até esticar o braço e sentir o alongamento."
+      ],
+      "erros": ["Girar o tronco para subir o peso.", "Puxar em direção ao ombro em vez do quadril."],
+      "busca": "remada serrote halter execução correta",
+      "youtubeId": null
+    },
+    {
+      "id": "pullover",
+      "nome": "Pull-over e pulldown na corda",
+      "aliases": ["pull-over", "pullover", "pulldown na corda", "pulldown"],
+      "musculos": "dorsal",
+      "execucao": [
+        "Em pé de frente para a polia alta, segure a barra ou a corda com os braços quase esticados.",
+        "Incline o tronco um pouco à frente e leve as mãos em arco até as coxas.",
+        "Volte devagar até os braços ficarem acima da cabeça, sentindo as costas alongarem."
+      ],
+      "erros": ["Dobrar os cotovelos, virando um tríceps.", "Usar o tronco para empurrar."],
+      "busca": "pull over polia execução correta",
+      "youtubeId": null
+    },
+    {
+      "id": "face-pull",
+      "nome": "Face pull",
+      "aliases": ["face pull"],
+      "musculos": "parte de trás do ombro e meio das costas",
+      "execucao": [
+        "Polia na altura do rosto, segure a corda com as palmas para baixo.",
+        "Puxe a corda em direção ao rosto, abrindo as mãos e levando os cotovelos para fora e para trás.",
+        "Segure 1 segundo e volte controlando."
+      ],
+      "erros": ["Carga alta demais, que faz o tronco balançar.", "Puxar para o peito em vez do rosto."],
+      "busca": "face pull execução correta",
+      "youtubeId": null
+    },
+    {
+      "id": "crucifixo-inverso",
+      "nome": "Crucifixo inverso",
+      "aliases": ["crucifixo inverso"],
+      "musculos": "parte de trás do ombro",
+      "execucao": [
+        "No peck deck de frente para o encosto, segure as alças com os braços à frente.",
+        "Abra os braços para trás com os cotovelos levemente dobrados.",
+        "Volte devagar sem deixar o peso bater."
+      ],
+      "erros": ["Juntar demais as escápulas e virar exercício de costas.", "Usar impulso."],
+      "busca": "crucifixo inverso peck deck execução",
+      "youtubeId": null
+    },
+    {
+      "id": "desenvolvimento",
+      "nome": "Desenvolvimento de ombros",
+      "aliases": ["desenvolvimento"],
+      "musculos": "ombros e tríceps",
+      "execucao": [
+        "Sentado com as costas apoiadas, segure o peso na altura das orelhas.",
+        "Empurre para cima até quase estender os braços, sem travar os cotovelos.",
+        "Desça controlando até a altura das orelhas ou um pouco abaixo."
+      ],
+      "erros": ["Arquear demais a lombar para empurrar.", "Descer pouco o peso."],
+      "dica": "No desenvolvimento Arnold, comece com as palmas viradas para você e gire enquanto sobe.",
+      "busca": "desenvolvimento ombro halteres execução correta",
+      "youtubeId": null
+    },
+    {
+      "id": "elevacao-lateral",
+      "nome": "Elevação lateral",
+      "aliases": ["elevacao lateral"],
+      "musculos": "lateral do ombro",
+      "execucao": [
+        "Em pé, com o tronco levemente inclinado à frente e os cotovelos um pouco dobrados.",
+        "Suba os braços para os lados até a altura dos ombros, liderando com os cotovelos.",
+        "Desça devagar, sem deixar o peso cair."
+      ],
+      "erros": ["Usar carga alta e balançar o corpo.", "Encolher o trapézio ao subir.", "Subir acima da linha do ombro."],
+      "dica": "Carga leve e controle valem mais aqui do que peso.",
+      "busca": "elevação lateral execução correta",
+      "youtubeId": null
+    },
+    {
+      "id": "triceps-polia",
+      "nome": "Tríceps na polia ou na corda",
+      "aliases": ["triceps na corda", "triceps na polia", "triceps polia"],
+      "musculos": "tríceps",
+      "execucao": [
+        "Em pé de frente para a polia, cotovelos colados ao lado do corpo.",
+        "Estenda os braços para baixo até esticar, sem mexer os cotovelos.",
+        "Volte até os antebraços passarem um pouco da linha de 90 graus."
+      ],
+      "erros": ["Os cotovelos irem para frente e para trás.", "Jogar o peso do corpo em cima da carga."],
+      "dica": "Na corda, abra as pontas no final para apertar mais o tríceps.",
+      "busca": "tríceps corda polia execução correta",
+      "youtubeId": null
+    },
+    {
+      "id": "triceps-testa",
+      "nome": "Tríceps testa",
+      "aliases": ["triceps testa"],
+      "musculos": "tríceps",
+      "execucao": [
+        "Deitado no banco, segure a barra com os braços esticados acima do peito.",
+        "Dobre só os cotovelos, levando a barra em direção à testa ou um pouco atrás da cabeça.",
+        "Estenda de volta sem abrir os cotovelos."
+      ],
+      "erros": ["Abrir os cotovelos para os lados.", "Mexer os ombros e virar um supino."],
+      "busca": "tríceps testa execução correta",
+      "youtubeId": null
+    },
+    {
+      "id": "triceps-frances",
+      "nome": "Tríceps francês",
+      "aliases": ["triceps frances"],
+      "musculos": "tríceps, com foco na cabeça longa",
+      "execucao": [
+        "Segure o halter ou a corda acima da cabeça, com os cotovelos apontando para frente.",
+        "Desça o peso atrás da cabeça dobrando só os cotovelos.",
+        "Estenda de volta até quase esticar os braços."
+      ],
+      "erros": ["Abrir os cotovelos.", "Arquear a lombar."],
+      "busca": "tríceps francês execução correta",
+      "youtubeId": null
+    },
+    {
+      "id": "rosca-direta",
+      "nome": "Rosca direta e alternada",
+      "aliases": ["rosca direta", "rosca alternada"],
+      "musculos": "bíceps",
+      "execucao": [
+        "Em pé, cotovelos ao lado do corpo e palmas para frente.",
+        "Suba o peso dobrando os cotovelos, sem levar os cotovelos para frente.",
+        "Desça devagar até esticar os braços."
+      ],
+      "erros": ["Balançar o tronco para subir.", "Descer só até a metade."],
+      "busca": "rosca direta execução correta",
+      "youtubeId": null
+    },
+    {
+      "id": "rosca-martelo",
+      "nome": "Rosca martelo",
+      "aliases": ["rosca martelo"],
+      "musculos": "bíceps, braquial e antebraço",
+      "execucao": [
+        "Segure os halteres com as palmas viradas uma para a outra.",
+        "Suba dobrando os cotovelos, mantendo a pegada neutra.",
+        "Desça controlando."
+      ],
+      "erros": ["Usar impulso.", "Afastar os cotovelos do corpo."],
+      "busca": "rosca martelo execução correta",
+      "youtubeId": null
+    },
+    {
+      "id": "rosca-scott",
+      "nome": "Rosca Scott",
+      "aliases": ["rosca scott"],
+      "musculos": "bíceps",
+      "execucao": [
+        "Apoie a parte de trás dos braços no banco Scott, com as axilas encostadas.",
+        "Suba o peso sem tirar os braços do apoio.",
+        "Desça devagar até quase esticar, sem travar o cotovelo embaixo."
+      ],
+      "erros": ["Soltar o peso na descida.", "Levantar os cotovelos do apoio."],
+      "busca": "rosca scott execução correta",
+      "youtubeId": null
+    },
+    {
+      "id": "rosca-inclinada",
+      "nome": "Rosca em banco inclinado",
+      "aliases": ["rosca em banco inclinado", "rosca inclinada"],
+      "musculos": "bíceps, com bom alongamento",
+      "execucao": [
+        "Sente no banco inclinado a uns 45 a 60 graus, braços pendurados para trás.",
+        "Suba os halteres sem levar os cotovelos para frente.",
+        "Desça até esticar os braços e sentir o alongamento."
+      ],
+      "erros": ["Tirar as costas do banco.", "Encurtar a descida."],
+      "busca": "rosca banco inclinado execução",
+      "youtubeId": null
+    },
+    {
+      "id": "prancha",
+      "nome": "Prancha",
+      "aliases": ["prancha"],
+      "musculos": "abdômen e estabilizadores do tronco",
+      "execucao": [
+        "Apoie os antebraços no chão, cotovelos embaixo dos ombros.",
+        "Estique as pernas e mantenha o corpo reto, contraindo abdômen e glúteos.",
+        "Respire normalmente e segure o tempo indicado."
+      ],
+      "erros": ["Deixar o quadril cair.", "Subir demais o quadril.", "Prender a respiração."],
+      "busca": "prancha abdominal execução correta",
+      "youtubeId": null
+    },
+    {
+      "id": "prancha-lateral",
+      "nome": "Prancha lateral",
+      "aliases": ["prancha lateral"],
+      "musculos": "oblíquos e lateral do tronco",
+      "execucao": [
+        "Deite de lado e apoie o antebraço com o cotovelo embaixo do ombro.",
+        "Suba o quadril até o corpo ficar em linha reta.",
+        "Segure o tempo indicado e troque de lado."
+      ],
+      "erros": ["Quadril caído ou jogado para trás.", "Ombro afundado."],
+      "dica": "Para facilitar, apoie o joelho de baixo no chão.",
+      "busca": "prancha lateral execução correta",
+      "youtubeId": null
+    },
+    {
+      "id": "abdominal-polia",
+      "nome": "Abdominal na polia",
+      "aliases": ["abdominal na polia"],
+      "musculos": "abdômen",
+      "execucao": [
+        "Ajoelhe de frente para a polia alta, segurando a corda ao lado da cabeça.",
+        "Enrole o tronco para baixo, aproximando as costelas do quadril.",
+        "Volte devagar sem deixar o quadril ir para trás."
+      ],
+      "erros": ["Puxar com os braços.", "Sentar nos calcanhares em vez de enrolar a coluna."],
+      "busca": "abdominal na polia ajoelhado execução",
+      "youtubeId": null
+    },
+    {
+      "id": "abdominal",
+      "nome": "Abdominal na máquina ou declinado",
+      "aliases": ["abdominal na maquina", "abdominal declinado", "abdominal"],
+      "musculos": "abdômen",
+      "execucao": [
+        "Ajuste a máquina ou o banco e prenda os pés.",
+        "Enrole o tronco aproximando as costelas do quadril, soltando o ar.",
+        "Volte controlando, sem deixar o peso puxar você."
+      ],
+      "erros": ["Puxar o pescoço com as mãos.", "Fazer rápido demais, no embalo."],
+      "busca": "abdominal máquina execução correta",
+      "youtubeId": null
+    },
+    {
+      "id": "elevacao-joelhos",
+      "nome": "Elevação de joelhos",
+      "aliases": ["elevacao de joelhos"],
+      "musculos": "abdômen, com foco na parte de baixo",
+      "execucao": [
+        "Deitado ou pendurado, mantenha a lombar firme.",
+        "Leve os joelhos em direção ao peito, enrolando o quadril no final.",
+        "Desça devagar sem balançar."
+      ],
+      "erros": ["Usar balanço quando pendurado.", "Arquear a lombar na descida."],
+      "busca": "elevação de joelhos abdominal execução",
+      "youtubeId": null
+    },
+    {
+      "id": "agachamento",
+      "nome": "Agachamento (goblet, smith ou frontal)",
+      "aliases": ["agachamento goblet", "agachamento no smith", "agachamento frontal", "agachamento"],
+      "musculos": "quadríceps, glúteos e abdômen",
+      "execucao": [
+        "Pés na largura dos ombros, pontas levemente para fora.",
+        "Desça empurrando o quadril para trás e para baixo, com os joelhos na direção dos pés e o peito alto.",
+        "Desça até onde mantiver a coluna neutra e suba empurrando o chão."
+      ],
+      "erros": ["Joelhos entrando para dentro.", "Tirar os calcanhares do chão.", "Arredondar a lombar no fundo."],
+      "dica": "No goblet, segure o halter colado ao peito: ajuda a manter o tronco em pé.",
+      "busca": "agachamento goblet execução correta",
+      "youtubeId": null
+    },
+    {
+      "id": "agachamento-bulgaro",
+      "nome": "Agachamento búlgaro",
+      "aliases": ["agachamento bulgaro", "afundo bulgaro", "bulgaro"],
+      "musculos": "quadríceps e glúteos",
+      "execucao": [
+        "Apoie o peito do pé de trás num banco e dê um passo largo à frente com a outra perna.",
+        "Desça o joelho de trás em direção ao chão, com o tronco levemente inclinado.",
+        "Suba empurrando com o calcanhar da perna da frente."
+      ],
+      "erros": ["Passo curto demais, que joga o joelho muito à frente.", "Perder o equilíbrio por pressa."],
+      "busca": "agachamento búlgaro execução correta",
+      "youtubeId": null
+    },
+    {
+      "id": "hack-squat",
+      "nome": "Hack squat",
+      "aliases": ["hack squat", "agachamento no hack", "hack"],
+      "musculos": "quadríceps e glúteos",
+      "execucao": [
+        "Apoie bem as costas e os ombros na máquina, pés na largura do quadril.",
+        "Destrave e desça até as coxas passarem da linha de 90 graus, se não incomodar o joelho.",
+        "Suba empurrando a plataforma, sem travar os joelhos no topo."
+      ],
+      "erros": ["Tirar os calcanhares da plataforma.", "Descer só um pouco com carga alta."],
+      "busca": "hack squat execução correta",
+      "youtubeId": null
+    },
+    {
+      "id": "leg-press",
+      "nome": "Leg press",
+      "aliases": ["leg press"],
+      "musculos": "quadríceps e glúteos",
+      "execucao": [
+        "Sente com as costas e o quadril bem apoiados, pés na plataforma na largura do quadril.",
+        "Destrave e desça até os joelhos chegarem perto do peito, sem tirar o quadril do banco.",
+        "Empurre de volta sem travar os joelhos."
+      ],
+      "erros": ["Quadril saindo do banco no fundo.", "Travar os joelhos no topo.", "Joelhos entrando para dentro."],
+      "dica": "Pés mais altos e afastados focam glúteos e posterior. Pés mais baixos focam quadríceps.",
+      "busca": "leg press 45 execução correta",
+      "youtubeId": null
+    },
+    {
+      "id": "cadeira-extensora",
+      "nome": "Cadeira extensora",
+      "aliases": ["cadeira extensora", "extensora"],
+      "musculos": "quadríceps",
+      "execucao": [
+        "Ajuste o encosto para o joelho ficar alinhado ao eixo da máquina e o rolo acima do tornozelo.",
+        "Estenda as pernas até esticar, segurando 1 segundo em cima.",
+        "Desça devagar."
+      ],
+      "erros": ["Jogar o peso para cima no embalo.", "Tirar o quadril do banco."],
+      "busca": "cadeira extensora execução correta",
+      "youtubeId": null
+    },
+    {
+      "id": "flexora",
+      "nome": "Mesa ou cadeira flexora",
+      "aliases": ["mesa flexora", "cadeira flexora", "flexora"],
+      "musculos": "posterior da coxa",
+      "execucao": [
+        "Ajuste a máquina para o joelho ficar alinhado ao eixo e o rolo acima do calcanhar.",
+        "Dobre os joelhos trazendo os calcanhares em direção ao glúteo.",
+        "Volte devagar até quase esticar."
+      ],
+      "erros": ["Levantar o quadril (na mesa) para ajudar.", "Soltar o peso na volta."],
+      "busca": "mesa flexora execução correta",
+      "youtubeId": null
+    },
+    {
+      "id": "stiff",
+      "nome": "Stiff e levantamento terra romeno",
+      "aliases": ["levantamento terra romeno", "terra romeno", "stiff"],
+      "musculos": "posterior da coxa, glúteos e lombar",
+      "execucao": [
+        "Em pé com o peso à frente das coxas e os joelhos levemente dobrados.",
+        "Empurre o quadril para trás e desça o peso rente às pernas, com a coluna neutra.",
+        "Desça até sentir o posterior alongar (geralmente até o meio da canela) e suba empurrando o quadril à frente."
+      ],
+      "erros": ["Arredondar a lombar.", "Dobrar demais os joelhos e virar um agachamento.", "Afastar o peso do corpo."],
+      "dica": "O movimento é de dobradiça do quadril: o quadril vai para trás, não para baixo.",
+      "busca": "stiff terra romeno execução correta",
+      "youtubeId": null
+    },
+    {
+      "id": "afundo",
+      "nome": "Afundo e passada",
+      "aliases": ["afundo", "passada"],
+      "musculos": "quadríceps e glúteos",
+      "execucao": [
+        "Dê um passo à frente e desça até os dois joelhos ficarem perto de 90 graus.",
+        "Mantenha o tronco em pé e o joelho da frente na direção do pé.",
+        "Volte empurrando com o calcanhar da frente (ou siga caminhando, na passada)."
+      ],
+      "erros": ["Joelho da frente entrando para dentro.", "Passo curto demais."],
+      "busca": "afundo passada execução correta",
+      "youtubeId": null
+    },
+    {
+      "id": "elevacao-pelvica",
+      "nome": "Elevação pélvica (hip thrust)",
+      "aliases": ["elevacao pelvica", "hip thrust"],
+      "musculos": "glúteos",
+      "execucao": [
+        "Apoie a parte de cima das costas num banco, com a barra ou o peso sobre o quadril.",
+        "Com os pés firmes no chão, suba o quadril até o tronco ficar alinhado com as coxas.",
+        "Aperte os glúteos 1 segundo no topo e desça controlando."
+      ],
+      "erros": ["Arquear a lombar no topo em vez de usar o glúteo.", "Pés longe demais, que puxam o trabalho para o posterior."],
+      "dica": "Olhe para frente e mantenha o queixo levemente baixo durante a subida.",
+      "busca": "elevação pélvica hip thrust execução correta",
+      "youtubeId": null
+    },
+    {
+      "id": "abducao",
+      "nome": "Abdução de quadril",
+      "aliases": ["abducao", "abdutora"],
+      "musculos": "glúteo médio (lateral do quadril)",
+      "execucao": [
+        "Na máquina, sente com as costas apoiadas; no cabo, fique de lado para a polia.",
+        "Abra as pernas (ou a perna) para fora de forma controlada.",
+        "Volte devagar, sem deixar o peso bater."
+      ],
+      "erros": ["Usar embalo.", "Inclinar o tronco para compensar."],
+      "dica": "Inclinar o tronco um pouco à frente na máquina aumenta o trabalho do glúteo.",
+      "busca": "cadeira abdutora execução correta",
+      "youtubeId": null
+    },
+    {
+      "id": "adutora",
+      "nome": "Cadeira adutora",
+      "aliases": ["adutora"],
+      "musculos": "parte interna da coxa",
+      "execucao": [
+        "Sente com as costas apoiadas e as pernas abertas na amplitude confortável.",
+        "Feche as pernas de forma controlada.",
+        "Volte devagar até a abertura inicial."
+      ],
+      "erros": ["Abrir mais do que a flexibilidade permite.", "Soltar o peso na volta."],
+      "busca": "cadeira adutora execução correta",
+      "youtubeId": null
+    },
+    {
+      "id": "gluteo-coice",
+      "nome": "Glúteo no cabo ou na máquina (coice)",
+      "aliases": ["coice", "extensao de quadril"],
+      "musculos": "glúteos",
+      "execucao": [
+        "Prenda a tornozeleira no cabo (ou use a máquina) e apoie as mãos para estabilizar.",
+        "Leve a perna para trás estendendo o quadril, sem arquear a lombar.",
+        "Volte devagar e repita, depois troque de perna."
+      ],
+      "erros": ["Jogar a perna alto demais arqueando a coluna.", "Girar o quadril."],
+      "busca": "glúteo no cabo coice execução",
+      "youtubeId": null
+    },
+    {
+      "id": "panturrilha-em-pe",
+      "nome": "Panturrilha em pé",
+      "aliases": ["panturrilha em pe", "panturrilha no leg press", "panturrilha"],
+      "musculos": "panturrilha (gastrocnêmio)",
+      "execucao": [
+        "Apoie a ponta dos pés na plataforma, com os calcanhares para fora.",
+        "Desça os calcanhares até alongar bem a panturrilha.",
+        "Suba na ponta dos pés o máximo que der e segure 1 segundo."
+      ],
+      "erros": ["Fazer meia amplitude e rápido.", "Dobrar os joelhos para ajudar."],
+      "busca": "panturrilha em pé execução correta",
+      "youtubeId": null
+    },
+    {
+      "id": "panturrilha-sentado",
+      "nome": "Panturrilha sentado",
+      "aliases": ["panturrilha sentado", "panturrilha sentada"],
+      "musculos": "panturrilha (sóleo)",
+      "execucao": [
+        "Sente com o apoio sobre as coxas, perto dos joelhos, e a ponta dos pés na plataforma.",
+        "Desça os calcanhares até alongar.",
+        "Suba o máximo que der e segure 1 segundo."
+      ],
+      "erros": ["Quicar no fundo.", "Amplitude curta."],
+      "busca": "panturrilha sentado execução correta",
+      "youtubeId": null
+    },
+    {
+      "id": "punho",
+      "nome": "Flexão e extensão de punho",
+      "aliases": ["flexao de punho", "extensao de punho", "punho"],
+      "musculos": "antebraço",
+      "execucao": [
+        "Apoie os antebraços no banco ou na coxa, com os punhos para fora.",
+        "Mova só o punho: para cima (flexão, palma para cima) ou para trás (extensão, palma para baixo).",
+        "Desça devagar até alongar."
+      ],
+      "erros": ["Mexer o cotovelo ou o ombro.", "Carga alta demais."],
+      "busca": "flexão de punho antebraço execução",
+      "youtubeId": null
+    },
+    {
+      "id": "caminhada-inclinada",
+      "nome": "Caminhada na esteira com inclinação",
+      "aliases": ["caminhada", "esteira", "cardio"],
+      "musculos": "cardio, pernas e glúteos",
+      "execucao": [
+        "Comece com 5 minutos em ritmo leve para aquecer.",
+        "Suba a inclinação e ajuste a velocidade para um ritmo em que dá para falar, mas não cantar.",
+        "Evite segurar no corrimão, que tira o trabalho das pernas."
+      ],
+      "erros": ["Segurar no corrimão com a inclinação alta.", "Ritmo forte demais e parar antes do tempo."],
+      "busca": "caminhada inclinada esteira como fazer",
+      "youtubeId": null
+    }
+  ]
+}

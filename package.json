@@ -1,0 +1,9 @@
+{
+  "name": "forja",
+  "private": true,
+  "description": "Forja: app de treino, dieta e medidas, com o assistente Forjinha (RAG + Gemini).",
+  "scripts": {
+    "test": "node --test",
+    "build": "cd src && node build.js"
+  }
+}
