@@ -35,7 +35,7 @@
     {
       "id": "crucifixo",
       "nome": "Crucifixo, voador e crossover",
-      "aliases": ["crucifixo no cabo", "peck deck", "voador", "fly na maquina", "crossover", "crucifixo"],
+      "aliases": ["crucifixo no cabo", "crucifixo na polia", "peck deck", "voador", "fly na maquina", "crossover", "cross over", "crucifixo"],
       "musculos": "peitoral",
       "execucao": [
         "Mantenha os cotovelos levemente flexionados durante todo o movimento.",
