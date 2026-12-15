@@ -23,6 +23,14 @@ Forja é um app web instalável (PWA) para acompanhar treino, dieta e medidas. �
 - Pontuação: 1 ponto por dia treinado, 1 ponto a cada 2 dias com a meta de proteína batida e 2 pontos por semana completa seguida.
 - As respostas usam RAG sobre uma base de fichas de exercício e o Gemini como modelo. A arquitetura está em [docs/forjinha.md](docs/forjinha.md).
 
+**Ficha para quem é novo**
+
+- Quem cria uma conta e não tem perfil liberado (Arthur, Larissa ou André) responde um questionário no primeiro login: nome, idade, sexo, altura, peso, rotina, experiência com musculação, foco, ênfase, dias por semana, tempo por treino, local e regiões com dor.
+- O Forjinha monta a ficha (`POST /api/ficha`) só com os exercícios do catálogo, que já têm ficha na base. Se o Gemini não responder ou sair das opções, a ficha sai pelas regras do app.
+- As metas de dieta são calculadas no aparelho (Mifflin-St Jeor, rotina e foco). Peso, altura e idade não saem do aparelho para o Gemini.
+- Depois, no perfil, a pessoa pode mudar peso, rotina, foco, ênfase, dias, tempo, local e cuidados. Nome, idade, sexo, altura e experiência ficam como respondeu. Mudar o treino monta uma ficha nova.
+- Os dados ficam no perfil `eu` dentro de `diario_state`, sem mudança no banco.
+
 ## Estrutura do projeto
 
 ```
@@ -33,16 +41,20 @@ src/
   build.js                gera os ícones e copia o site para src/public/
   vercel.json             redirecionamentos dos domínios antigos
   api/forjinha.js         função serverless POST /api/forjinha
+  api/ficha.js            função serverless POST /api/ficha (ficha do primeiro login)
   lib/forjinha/           lógica do Forjinha
     auth.js               confere o token da sessão do Supabase
     forjinha.js           validação, limite de uso e orquestração
     retrieval.js          busca BM25 nas fichas
     prompt.js             instrução de sistema e montagem do prompt
     gemini.js             chamada REST ao Gemini
+    ficha.js              questionário, catálogo de exercícios e montagem da ficha
   data/exercicios.json    base de conhecimento: 43 fichas de exercício
 test/
   retrieval.test.js       testes da busca e da base de fichas
   forjinha.test.js        testes do prompt, do Gemini, da validação e da API
+  ficha.test.js           testes da montagem da ficha e de /api/ficha
+  cliente-ficha.test.js   testes das metas e da validação da ficha no app
 ```
 
 `src/public/` é gerado pelo build e está no `.gitignore`.

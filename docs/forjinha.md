@@ -37,6 +37,17 @@ O Forjinha é o assistente do Forja. Ele responde perguntas sobre execução de 
  { answer, fonte, exercicios: [{ id, nome, video }], aviso? }
 ```
 
+## Ficha do primeiro login
+
+Quem entra sem perfil liberado responde um questionário e recebe uma ficha montada pelo Forjinha (`src/lib/forjinha/ficha.js`, rota `POST /api/ficha`).
+
+1. O app manda só as respostas de treino: rotina, experiência, foco, ênfase, dias, tempo, local e cuidados. Nome, idade, sexo, altura e peso ficam no aparelho.
+2. O servidor monta um modelo de semana pelas regras (divisão pelos dias, número de exercícios pelo tempo, séries e repetições pelo foco e pela experiência) e, para cada posição, lista as opções do catálogo que servem para o local e não forçam as regiões com dor.
+3. O Gemini escolhe uma opção por posição e escreve um resumo curto, com saída em JSON (`responseSchema`). Uma escolha fora das opções cai para a opção padrão daquela posição.
+4. Sem chave, com limite ou erro do Gemini, a ficha sai inteira pelas regras e a resposta traz `aviso`.
+
+Os ids dos exercícios seguem `u<geração><dia><posição>` (por exemplo `u1a3`). Refazer a ficha incrementa a geração, então as cargas da ficha antiga ficam no histórico sem misturar com a nova. O limite é de 6 fichas por hora por usuário.
+
 ## Por que RAG e não fine-tuning
 
 A base tem 43 fichas. Com RAG, corrigir uma instrução ou adicionar um exercício é editar um JSON, sem treinar nem hospedar modelo. A resposta fica presa a um texto que dá para revisar, e o mesmo texto serve de resposta quando o modelo não está disponível. Com uma base desse tamanho, BM25 em memória basta: é determinístico, roda em microssegundos, dispensa embeddings e banco vetorial e não gasta cota de API.
@@ -44,6 +55,7 @@ A base tem 43 fichas. Com RAG, corrigir uma instrução ou adicionar um exercíc
 ## Privacidade
 
 - O resumo do perfil (`perfilTxt` no `index.html`) leva nome, objetivo, metas diárias, semana e treino do dia com cargas, consumo do dia, cardápio, trocas e regras. Ele não inclui peso, idade nem medidas corporais.
+- Na ficha do primeiro login, o Gemini recebe só as respostas de treino, nunca peso, altura, idade ou nome.
 - A chave do Gemini fica só no servidor e nunca chega ao navegador.
 - No nível gratuito, o Google pode usar o conteúdo enviado para melhorar seus produtos. Não coloque dados sensíveis nas perguntas.
 
@@ -82,7 +94,9 @@ Sem `youtubeId`, o link de busca usa o campo `busca` (ou o `nome`, se `busca` fa
 
 ## Testes
 
-`npm test` roda 19 testes com `node:test`, sem rede.
+`npm test` roda 35 testes com `node:test`, sem rede.
 
 - `test/retrieval.test.js`: fichas completas e ids únicos, formato do `youtubeId`, todo exercício dos treinos do `index.html` com ficha, escolha do apelido mais específico, normalização, busca pela pergunta, pergunta sem exercício sem ficha, embed contra link de busca.
 - `test/forjinha.test.js`: montagem do prompt, pedido ao Gemini (descarta partes de raciocínio), erro HTTP com status, `verifyUser`, validação e corte do histórico, limite por usuário, exercício tocado primeiro, respostas sem chave, com chave e no limite do Gemini, e a API aceitando só POST de usuário logado.
+- `test/ficha.test.js`: catálogo com ficha na base, validação do questionário, regras em mais de 500 combinações (local, cuidados, tempo, sem repetição), caminho sem chave, pedido ao Gemini sem dados do corpo, escolha fora das opções, erro do Gemini e a API.
+- `test/cliente-ficha.test.js`: metas de dieta do app e a ficha do servidor passando na validação do app.

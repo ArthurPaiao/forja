@@ -16,7 +16,9 @@ class GeminiError extends Error {
 
 /**
  * @param {{apiKey: string, model: string, system: string, history: {role: string, text: string}[],
- *          userTurn: string, fetchImpl?: Function, timeoutMs?: number}} p
+ *          userTurn: string, fetchImpl?: Function, timeoutMs?: number,
+ *          schema?: object, maxOutputTokens?: number}} p
+ *   schema: se vier, pede a resposta em JSON nesse formato (responseSchema)
  * @returns {Promise<string>} texto da resposta
  */
 async function generate(p) {
@@ -28,10 +30,15 @@ async function generate(p) {
   contents.push({ role: 'user', parts: [{ text: p.userTurn }] });
 
   /* Os modelos 3.6+ ignoram temperature/top_p e vão recusá-los no futuro, então não mandamos. */
+  const generationConfig = { maxOutputTokens: p.maxOutputTokens || 1024 };
+  if (p.schema) {
+    generationConfig.responseMimeType = 'application/json';
+    generationConfig.responseSchema = p.schema;
+  }
   const body = {
     system_instruction: { parts: [{ text: p.system }] },
     contents,
-    generationConfig: { maxOutputTokens: 1024 }
+    generationConfig
   };
 
   const ctrl = new AbortController();
