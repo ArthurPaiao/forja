@@ -42,7 +42,7 @@ O Forjinha é o assistente do Forja. Ele responde perguntas sobre execução de 
 Quem entra sem perfil liberado responde um questionário e recebe uma ficha montada pelo Forjinha (`src/lib/forjinha/ficha.js`, rota `POST /api/ficha`).
 
 1. O app manda só as respostas de treino: rotina, experiência, foco, ênfase, dias, tempo, local e cuidados. Nome, idade, sexo, altura e peso ficam no aparelho.
-2. O servidor monta um modelo de semana pelas regras (divisão pelos dias, número de exercícios pelo tempo, séries e repetições pelo foco e pela experiência) e, para cada posição, lista as opções do catálogo que servem para o local e não forçam as regiões com dor.
+2. O servidor monta um modelo de semana pelas regras (divisão pelos dias, número de exercícios pelo tempo, séries e repetições pelo foco e pela experiência; com mais de um foco, a ficha junta todos: a faixa de repetições mais pesada nos exercícios principais, a mais leve nos acessórios, e cardio se algum foco pedir) e, para cada posição, lista as opções do catálogo que servem para o local e não forçam as regiões com dor.
 3. O Gemini escolhe uma opção por posição e escreve um resumo curto, com saída em JSON (`responseSchema`). Uma escolha fora das opções cai para a opção padrão daquela posição.
 4. Sem chave, com limite ou erro do Gemini, a ficha sai inteira pelas regras e a resposta traz `aviso`.
 
@@ -94,7 +94,7 @@ Sem `youtubeId`, o link de busca usa o campo `busca` (ou o `nome`, se `busca` fa
 
 ## Testes
 
-`npm test` roda 35 testes com `node:test`, sem rede.
+`npm test` roda 37 testes com `node:test`, sem rede.
 
 - `test/retrieval.test.js`: fichas completas e ids únicos, formato do `youtubeId`, todo exercício dos treinos do `index.html` com ficha, escolha do apelido mais específico, normalização, busca pela pergunta, pergunta sem exercício sem ficha, embed contra link de busca.
 - `test/forjinha.test.js`: montagem do prompt, pedido ao Gemini (descarta partes de raciocínio), erro HTTP com status, `verifyUser`, validação e corte do histórico, limite por usuário, exercício tocado primeiro, respostas sem chave, com chave e no limite do Gemini, e a API aceitando só POST de usuário logado.

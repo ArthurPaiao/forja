@@ -25,7 +25,7 @@ Forja é um app web instalável (PWA) para acompanhar treino, dieta e medidas. �
 
 **Ficha para quem é novo**
 
-- Quem cria uma conta e não tem perfil liberado (Arthur, Larissa ou André) responde um questionário no primeiro login: nome, idade, sexo, altura, peso, rotina, experiência com musculação, foco, ênfase, dias por semana, tempo por treino, local e regiões com dor.
+- Quem cria uma conta e não tem perfil liberado (Arthur, Larissa ou André) responde um questionário no primeiro login: nome, idade, sexo, altura, peso, rotina, experiência com musculação, foco (pode marcar mais de um), ênfase, dias por semana, tempo por treino, local e regiões com dor.
 - O Forjinha monta a ficha (`POST /api/ficha`) só com os exercícios do catálogo, que já têm ficha na base. Se o Gemini não responder ou sair das opções, a ficha sai pelas regras do app.
 - As metas de dieta são calculadas no aparelho (Mifflin-St Jeor, rotina e foco). Peso, altura e idade não saem do aparelho para o Gemini.
 - Depois, no perfil, a pessoa pode mudar peso, rotina, foco, ênfase, dias, tempo, local e cuidados. Nome, idade, sexo, altura e experiência ficam como respondeu. Mudar o treino monta uma ficha nova.
