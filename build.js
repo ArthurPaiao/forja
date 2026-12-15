@@ -64,7 +64,7 @@ const files = [];
 for (const [name, size, pad] of [['icon-192.png', 192, .16], ['icon-512.png', 512, .16], ['icon-maskable-512.png', 512, .24], ['apple-touch-icon.png', 180, .16]]) {
   fs.writeFileSync(path.join(out, name), icon(size, pad)); files.push(name);
 }
-for (const name of ['index.html', 'manifest.webmanifest', 'sw.js']) {
+for (const name of ['index.html', 'manifest.webmanifest', 'sw.js', 'harness.html', 'h-gate.html', 'h-sheet.html']) {
   fs.copyFileSync(path.join(__dirname, name), path.join(out, name)); files.push(name);
 }
 console.log('ok ' + files.sort().join(', '));
