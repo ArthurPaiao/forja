@@ -288,12 +288,16 @@ nav .ind{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/
 .qz .chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0;padding:0}
 .qz .chips.q-list{grid-template-columns:minmax(0,1fr)}
 .qz .chips.q-row{grid-template-columns:repeat(5,minmax(0,1fr))}
+.qz .chips.q-grid{grid-auto-rows:1fr}
 .qz .chips.q-grid .chip:last-child:nth-child(odd){grid-column:1/-1}
+.qz .chips.q-grid .chip{padding:10px 8px}
 .qz .chip{min-width:0;min-height:48px;padding:10px 12px;border-radius:14px;white-space:normal;overflow-wrap:break-word;line-height:1.25;font-size:15px;text-align:center}
 .qz .chips.q-list .chip{text-align:left;padding:12px 16px}
 .qz .hint{margin-top:8px}
 .qz .card{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
-.qz .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.qz .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.qz input[type=number]{width:100%;text-align:left}
+.qz label{min-width:0}
 .qz .btn{min-height:48px;width:100%}
 .sg.qz{display:grid;gap:12px}
 .sg.qz label{display:grid;gap:6px;font-size:14px;color:var(--muted)}
