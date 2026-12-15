@@ -282,6 +282,16 @@ nav .ind{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/
 .gate form>.err{order:5}.gate form>button.btn:not(.ghost){order:6}
 .gate form>button:nth-child(4){order:7;min-height:40px}.gate form>button:nth-child(7){order:8;min-height:40px}
 .gate .fine{margin:0;text-align:center;color:var(--muted);font-size:13px}
+.qz fieldset{border:0;margin:0;padding:0;min-width:0}
+.qz legend{padding:0;font-size:14px;color:var(--muted)}
+.qz .chips{margin-top:6px}
+.qz .card{display:grid;gap:14px}
+.qz .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.qz .btn{min-height:48px;width:100%}
+.sg.qz{display:grid;gap:12px}
+.sg.qz label{display:grid;gap:6px;font-size:14px;color:var(--muted)}
+.sg.qz input{min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--surface2);padding:0 10px;font:inherit;color:var(--ink)}
+.qd{margin:10px 0 0;padding-left:18px;display:grid;gap:6px}
 .gate input{font-size:16px;min-height:48px}
 .gate .err:empty{min-height:0}
 .gate .err:not(:empty){min-height:0;padding:10px 12px;border-radius:12px;background:rgba(176,120,30,.10);line-height:1.4}
@@ -686,6 +696,129 @@ var SUBS_A={
 };
 PROFS.andre.plans=[A_PLAN,mkVariant(A_PLAN,SUBS_A.b,'down','b'),mkVariant(A_PLAN,SUBS_A.c,'up','c')];
 PROFS.andre.base={kcal:2800,prot:175,min:2400,max:3300};
+/* ---------- Quem é novo no Forja: questionário do primeiro login e ficha montada pelo Forjinha ---------- */
+/* o perfil "eu" é de quem criou a conta sozinho; ele começa vazio e se preenche com as respostas (applyEu) */
+var EU_IDRE=/^u[1-9][a-f](?:[1-9]|1[0-2])$/;
+var Q={
+  sexo:[['f','Feminino'],['m','Masculino'],['n','Prefiro não dizer']],
+  rotina:[['sedentario','Passo quase o dia todo sentado ou parado'],['leve','Ando um pouco no dia a dia'],['ativo','Me movimento bastante (trabalho em pé, ando muito ou faço esporte)']],
+  experiencia:[['nunca','Nunca treinei musculação'],['parado','Já treinei, mas parei há mais de 6 meses'],['iniciante','Treino há menos de 1 ano'],['intermediario','Treino há mais de 1 ano']],
+  foco:[['emagrecer','Perder gordura'],['massa','Ganhar massa muscular'],['definir','Definir o corpo'],['forca','Ganhar força'],['saude','Saúde e disposição']],
+  enfase:[['pernas','Pernas e glúteos'],['superior','Peito, ombros e braços'],['costas','Costas e postura'],['abdomen','Abdômen']],
+  dias:[[2,'2'],[3,'3'],[4,'4'],[5,'5'],[6,'6']],
+  tempo:[[30,'30 min'],[45,'45 min'],[60,'1 hora'],[75,'Mais de 1 hora']],
+  local:[['academia','Academia completa'],['halteres','Academia pequena ou casa com halteres'],['casa','Em casa, sem equipamento']],
+  cuidados:[['joelho','Joelho'],['lombar','Lombar'],['ombro','Ombro'],['punho','Punho']]
+};
+function qLabel(k,v){var o=Q[k].filter(function(x){return x[0]===v;})[0];return o?o[1]:'';}
+function qOk(k,v){return Q[k].some(function(x){return x[0]===v;});}
+var E_LIGHT=[
+  {m1:{k:300,p:20,t:'2 ovos mexidos, 1 fatia de pão integral e 1 fatia de mamão'},m2:{k:150,p:15,t:'1 pote de iogurte natural (170 g) com morangos'},
+   m4:{k:120,p:9,t:'1 fatia de pão integral com 2 fatias de peito de peru'},m6:{k:100,p:11,t:'100 g de queijo cottage'}},
+  {m1:{k:290,p:21,t:'Omelete de 2 ovos com 1 fatia de queijo minas e 1 laranja'},m2:{k:140,p:17,t:'1 pote de iogurte grego natural (170 g)'},
+   m4:{k:130,p:3,t:'1 banana pequena com 1 colher de chá de pasta de amendoim'},m6:{k:100,p:10,t:'1 pote de iogurte natural'}},
+  {m1:{k:310,p:18,t:'Panqueca de 2 ovos com 2 colheres de sopa de aveia e 1 fruta pequena'},m2:{k:120,p:24,t:'1 scoop de whey (30 g) batido com água'},
+   m4:{k:140,p:8,t:'1 pote de iogurte natural com 1 fruta pequena'},m6:{k:155,p:12,t:'2 ovos cozidos'}}
+];
+var E_SWAPS=[
+  ['Proteína','frango, patinho, acém magro, tilápia, atum, carne moída magra, ovos'],
+  ['Carboidrato','arroz, macarrão integral, batata-doce, batata inglesa, mandioca, cuscuz'],
+  ['Fruta','mamão, morango, maçã, laranja, banana, uva (1 punhado)'],
+  ['Gordura','azeite, pasta de amendoim, castanhas (1 punhado)']
+];
+var OBJ={emagrecer:'perder gordura e manter a massa magra',massa:'ganhar massa muscular',definir:'definir o corpo: perder um pouco de gordura e ganhar massa magra',forca:'ganhar força',saude:'saúde, disposição e condicionamento'};
+/* metas de dieta: Mifflin-St Jeor, nível de atividade e ajuste pelo foco. É uma estimativa para ajustar pelo peso. */
+/* calcMetas:ini */
+function calcMetas(s){
+  var sx=s.sexo==='m'?5:s.sexo==='f'?-161:-78;
+  var bmr=10*s.peso+6.25*s.alt-5*s.idade+sx;
+  var fator={sedentario:1.2,leve:1.3,ativo:1.45}[s.r.rotina]+0.03*s.r.dias;
+  var tdee=bmr*fator,ajuste={emagrecer:-0.2,definir:-0.1,massa:0.1,forca:0.05,saude:0}[s.r.foco];
+  var piso=Math.max(Math.round(bmr/50)*50,s.sexo==='m'?1500:1200);
+  var kcal=Math.max(piso,Math.round(tdee*(1+ajuste)/50)*50);
+  var imc=s.peso/Math.pow(s.alt/100,2),ref=imc>30?27*Math.pow(s.alt/100,2):s.peso;
+  var gkg={emagrecer:2,definir:2,massa:1.8,forca:1.8,saude:1.6}[s.r.foco];
+  var prot=Math.round(ref*gkg/5)*5;
+  var o={kcal:kcal,prot:prot,min:piso,tdee:Math.round(tdee/50)*50};
+  if(s.r.foco==='massa')o.max=kcal+500;
+  return o;
+}
+/* calcMetas:fim */
+function normPlanEu(pl){
+  if(!pl||typeof pl!=='object')return null;
+  var o={},ks=Object.keys(pl).filter(function(k){return /^[A-F]$/.test(k);}).sort();
+  if(!ks.length)return null;
+  for(var i=0;i<ks.length;i++){
+    var d=pl[ks[i]];
+    if(!d||typeof d.name!=='string'||!Array.isArray(d.ex)||!d.ex.length)return null;
+    var ex=[];
+    for(var j=0;j<d.ex.length&&j<12;j++){
+      var e=d.ex[j];
+      if(!e||!EU_IDRE.test(String(e.id))||typeof e.n!=='string'||typeof e.r!=='string')return null;
+      var x={id:e.id,n:e.n.slice(0,80),s:Math.max(1,Math.min(6,parseInt(e.s,10)||3)),r:e.r.slice(0,40)};
+      if(e.nl)x.nl=1;
+      ex.push(x);
+    }
+    o[ks[i]]={name:d.name.slice(0,40),focus:String(d.focus||'').slice(0,80),ex:ex};
+  }
+  return o;
+}
+function normSetup(x){
+  if(!x||typeof x!=='object')return null;
+  var r=x.r||{},num=function(v,lo,hi){v=Number(v);return isFinite(v)&&v>=lo&&v<=hi?v:null;};
+  var s={t:typeof x.t==='number'&&isFinite(x.t)?x.t:0,
+    nome:String(x.nome||'').replace(/[<>]/g,'').trim().slice(0,30),
+    idade:num(x.idade,16,90),sexo:qOk('sexo',x.sexo)?x.sexo:null,alt:num(x.alt,120,230),peso:num(x.peso,30,300),
+    r:{rotina:qOk('rotina',r.rotina)?r.rotina:null,experiencia:qOk('experiencia',r.experiencia)?r.experiencia:null,foco:qOk('foco',r.foco)?r.foco:null,
+      enfase:Array.isArray(r.enfase)?r.enfase.filter(function(v,i,a){return qOk('enfase',v)&&a.indexOf(v)===i;}).slice(0,2):[],
+      dias:qOk('dias',r.dias)?r.dias:null,tempo:qOk('tempo',r.tempo)?r.tempo:null,local:qOk('local',r.local)?r.local:null,
+      cuidados:Array.isArray(r.cuidados)?r.cuidados.filter(function(v,i,a){return qOk('cuidados',v)&&a.indexOf(v)===i;}):[]},
+    gen:Math.max(1,Math.min(9,parseInt(x.gen,10)||1)),
+    plan:normPlanEu(x.plan),
+    resumo:String(x.resumo||'').slice(0,500),
+    dicas:Array.isArray(x.dicas)?x.dicas.filter(function(d){return typeof d==='string';}).map(function(d){return d.slice(0,200);}).slice(0,3):[]};
+  if(s.idade==null||!s.sexo||s.alt==null||s.peso==null||!s.plan)return null;
+  if(Object.keys(s.r).some(function(k){return s.r[k]===null;}))return null;
+  var letras=Object.keys(s.plan),okD=function(v){return v==='rest'||v==='cardio'||letras.indexOf(v)>=0;};
+  s.auto={};
+  for(var d=0;d<7;d++){var a=x.auto&&x.auto[d];s.auto[d]=okD(a)?a:'rest';}
+  s.week=[['Segunda',1],['Terça',2],['Quarta',3],['Quinta',4],['Sexta',5],['Sábado',6],['Domingo',0]].map(function(w){return [w[0],s.auto[w[1]],w[1]];});
+  return s;
+}
+PROFS.eu={name:'Você',initial:'?',h:1.7,hTxt:'',goal:GOAL,plan:{A:{name:'Treino A',focus:'',ex:[]}},
+  auto:{0:'rest',1:'A',2:'rest',3:'rest',4:'rest',5:'rest',6:'rest'},week:[['Segunda','A',1],['Terça','rest',2],['Quarta','rest',3],['Quinta','rest',4],['Sexta','rest',5],['Sábado','rest',6],['Domingo','rest',0]],
+  meals:MEALS,swaps:E_SWAPS,rules:[NOTE_PLAN],chips:[['A','Treino A']],ph:['70','80'],maxRate:1,
+  cardio:'',cardioSub:'',cardioLong:'',intro:'',note:'',base:{kcal:2000,prot:140,min:1500},novo:true};
+PROFS.eu.plans=[PROFS.eu.plan,PROFS.eu.plan,PROFS.eu.plan];
+function applyEu(s){
+  var p=PROFS.eu;
+  if(!s||!s.plan)return;
+  var m=calcMetas(s),f=s.r.foco,gain=f==='massa',cuid=s.r.cuidados.map(function(c){return qLabel('cuidados',c).toLowerCase();});
+  p.name=s.nome||'Você';p.initial=(p.name.charAt(0)||'?').toUpperCase();
+  p.h=s.alt/100;p.hTxt=(s.alt/100).toFixed(2).replace('.',',')+' m';
+  p.plan=s.plan;p.plans=[s.plan,mkVariant(s.plan,{},'down',''),mkVariant(s.plan,{},'up','')];
+  p.auto=s.auto;p.week=s.week;
+  p.chips=Object.keys(s.plan).map(function(k){return [k,s.plan[k].name];});
+  if(s.week.some(function(w){return w[1]==='cardio';}))p.chips.push(['cardio','Cardio']);
+  p.base={kcal:m.kcal,prot:m.prot,min:m.min};if(m.max)p.base.max=m.max;
+  p.gain=gain;p.maxRate=gain?0.5:Math.max(0.5,Math.min(1,Math.round(s.peso*0.01*10)/10));
+  p.fixed=m.kcal<1700?E_LIGHT:m.kcal>=2600?A_FIXED:undefined;
+  p.swaps=E_SWAPS;p.ph=[String(s.peso).replace('.',','),'80'];p.obj=OBJ[f];
+  if(gain){p.cardio='Cardio leve é opcional: 15 a 20 minutos de caminhada, sem cortar as calorias.';p.cardioSub='Cardio leve, opcional';p.cardioLong='Caminhada leve, opcional.';}
+  else{p.cardio='25 a 35 minutos de caminhada rápida, bicicleta ou esteira com inclinação.';p.cardioSub='Cardio leve, 25 a 35 min';p.cardioLong='Caminhada rápida, bicicleta ou esteira com inclinação.';}
+  p.rules=[
+    'Bata a proteína todos os dias. Se faltar, complete com ovos, iogurte ou whey.',
+    'Beba 3 litros de água por dia.',
+    gain?'Faça todas as refeições, mesmo sem fome. Se o peso não subir em 2 semanas, some um pouco de arroz no almoço e no jantar.':'Evite refrigerante, suco de caixinha, álcool e frituras no dia a dia.',
+    'Pese-se ao menos 1 vez por semana, em jejum. O app usa as médias para ajustar a meta no fim de cada ciclo.'];
+  if(cuid.length)p.rules.push('Se sentir dor ('+cuid.join(', ')+'), pare o exercício e troque por uma variação sem dor. Se a dor continuar, procure um profissional.');
+  p.rules.push(NOTE_PLAN);
+  p.intro=s.idade+' anos, '+p.hTxt+' e '+String(s.peso).replace('.',',')+' kg. '+cap(qLabel('experiencia',s.r.experiencia).toLowerCase())+'. Foco: '+qLabel('foco',f).toLowerCase()+
+    (s.r.enfase.length?', com ênfase em '+s.r.enfase.map(function(e){return qLabel('enfase',e).toLowerCase();}).join(' e '):'')+'. Treina '+s.r.dias+' vezes por semana, '+qLabel('local',s.r.local).toLowerCase()+'.';
+  p.note='As calorias são uma estimativa pela altura, peso, idade e rotina (gasto de uns '+fi(m.tdee)+' kcal por dia'+(f==='emagrecer'||f==='definir'?', menos um déficit':gain||f==='forca'?', mais um excesso pequeno':'')+'). Pese-se toda semana: o app compara as médias e ajusta a meta no fim de cada ciclo.';
+  p.resumo=s.resumo;p.dicas=s.dicas;
+  p.plans.forEach(function(pl){Object.keys(pl).forEach(function(d){pl[d].ex.forEach(function(e){if(!EXALL[e.id])EXALL[e.id]={n:e.n,day:pl[d].name};});});});
+}
 var EXALL={};
 Object.keys(PROFS).forEach(function(k){PROFS[k].plans.forEach(function(pl){Object.keys(pl).forEach(function(d){pl[d].ex.forEach(function(e){if(!EXALL[e.id])EXALL[e.id]={n:e.n,day:pl[d].name};});});});});
 
@@ -729,6 +862,7 @@ function cycleGoal(p,c){
   return {kcal:K,prot:P,carb:C,fat:F,waterMl:3000,steps:8000};
 }
 function useProfile(id){
+  if(id==='eu')applyEu(DB&&DB.profiles.eu&&DB.profiles.eu.setup);
   var p=PROFS[id]||PROFS.arthur,c=(S&&S.cyc)||{n:1,v:0,adj:0};
   GOAL=cycleGoal(p,c);HEIGHT_M=p.h;PLAN=p.plans[c.v%3];CHIPS=p.chips;AUTO=p.auto;WEEK=p.week;
   MEALS=buildMeals(GOAL.kcal,GOAL.prot,c.n-1,p.fixed);SWAPS=p.swaps;RULES=p.rules;
@@ -816,7 +950,7 @@ var RECMSG='',GRP={meals:['meals','kc','pr','xk','xp'],sets:['sets','loads'],swp
 var TABS=[['hoje','Hoje'],['dieta','Dieta'],['treino','Treino'],['progresso','Progresso']];
 
 function blank(){return {start:ymd(new Date()),days:{},body:[],cyc:{n:1,v:0,adj:0},hist:[]};}
-var DAYRE=/^\d{4}-\d{2}-\d{2}$/,IDRE=/^(?:[a-d][1-9]|l[a-d][1-9]|m[1-6]|x[a-d](?:[1-9]|1[0-2]))[bc]?$/;
+var DAYRE=/^\d{4}-\d{2}-\d{2}$/,IDRE=/^(?:[a-d][1-9]|l[a-d][1-9]|m[1-6]|x[a-d](?:[1-9]|1[0-2])|u[1-9][a-f](?:[1-9]|1[0-2]))[bc]?$/;
 function nz(v,max){v=Number(v);return isFinite(v)&&v>=0?Math.min(v,max):0;}
 function numOrNull(v,lo,hi){return typeof v==='number'&&isFinite(v)&&v>=lo&&v<=hi?v:null;}
 function normProfile(d){
@@ -887,6 +1021,7 @@ function normProfile(d){
       next:{v:(nv===1||nv===2)?nv:0,adj:Math.max(-600,Math.min(600,Math.round(Number(nx.adj)||0)))},
       why:typeof q.why==='string'?q.why.slice(0,600):''});
   });
+  if(d.setup){var su=normSetup(d.setup);if(su)o.setup=su;}
   return o;
 }
 function normalize(d){
@@ -896,7 +1031,7 @@ function normalize(d){
     if(typeof d.uid==='string')o.uid=d.uid.slice(0,100);
     if(d.profiles&&typeof d.profiles==='object'){
       Object.keys(PROFS).forEach(function(k){if(d.profiles[k])o.profiles[k]=normProfile(d.profiles[k]);});
-      if(PROFS[d.cur])o.cur=d.cur;
+      if(PROFS[d.cur]&&o.profiles[d.cur])o.cur=d.cur;
     }else if(d.days||d.body||d.start){
       o.profiles.arthur=normProfile(d); /* formato antigo, de um perfil só */
     }
@@ -1088,7 +1223,7 @@ function mergeDay(a,b){
   if(Object.keys(u).length)o.u=u;
   return o;
 }
-function emptyProf(p){return !Object.keys(p.days).length&&!p.body.length&&!p.hist.length&&p.cyc.n===1;}
+function emptyProf(p){return !Object.keys(p.days).length&&!p.body.length&&!p.hist.length&&p.cyc.n===1&&!p.setup;}
 function mergeProfile(a,b){
   if(emptyProf(a))return JSON.parse(JSON.stringify(b));
   if(emptyProf(b))return JSON.parse(JSON.stringify(a));
@@ -1110,12 +1245,17 @@ function mergeProfile(a,b){
   var hm={};
   b.hist.concat(a.hist).forEach(function(q){hm[q.n]=q;});
   o.hist=Object.keys(hm).map(Number).sort(function(x,y){return x-y;}).map(function(n){return hm[n];});
+  var su=a.setup&&b.setup?(b.setup.t>a.setup.t?b.setup:a.setup):a.setup||b.setup;
+  if(su)o.setup=JSON.parse(JSON.stringify(su));
   return o;
 }
 function mergeDB(a,b){
   var o=normalize({});
   o.cur=a.cur;o.uid=a.uid||b.uid;o.t=Math.max(a.t,b.t);
-  Object.keys(PROFS).forEach(function(k){o.profiles[k]=mergeProfile(a.profiles[k],b.profiles[k]);});
+  Object.keys(PROFS).forEach(function(k){
+    var x=a.profiles[k],y=b.profiles[k];
+    if(x&&y)o.profiles[k]=mergeProfile(x,y);else if(x||y)o.profiles[k]=JSON.parse(JSON.stringify(x||y));
+  });
   return o;
 }
 function useDB(m){DB=m;S=DB.profiles[DB.cur];useProfile(DB.cur);snapAll();}
@@ -1178,6 +1318,7 @@ function sbSync(){
     return api('GET','diario_perfil?select=perfil&user_id=eq.'+encodeURIComponent(id)).then(function(r){return r.json();}).then(function(pr){
       try{
         if(Array.isArray(pr)&&pr[0]&&PROFS[pr[0].perfil])localStorage.setItem(PERFK,id+':'+pr[0].perfil);
+        else if(Array.isArray(pr)&&!pr.length)localStorage.setItem(PERFK,id+':eu');
         else if(Array.isArray(pr))localStorage.removeItem(PERFK);
       }catch(e){}
       return pr;
@@ -1188,9 +1329,11 @@ function sbSync(){
       throw e;
     });
   }).then(function(pr){
-    var p=Array.isArray(pr)&&pr[0]&&PROFS[pr[0].perfil]?pr[0].perfil:null;
+    /* conta sem perfil liberado: é alguém de fora, que usa o perfil "eu" e monta a própria ficha */
+    var p=Array.isArray(pr)&&pr[0]&&PROFS[pr[0].perfil]?pr[0].perfil:Array.isArray(pr)&&!pr.length?'eu':null;
     if(!p){NOPERFIL=true;return;}
     NOPERFIL=false;LOCKED=true;
+    if(!DB.profiles[p]){DB.profiles[p]=blank();touch();}
     if(DB.cur!==p){DB.cur=p;S=DB.profiles[p];useProfile(p);touch();}
     seedIfNew();
   });
@@ -1218,6 +1361,7 @@ function done2(){
   if(NOPERFIL){showNoPerfil();return;}
   if(sess&&!LOCKED){showPerfilErr();return;}
   setStatus(ref?'Salvo na sua conta':'Salvo só neste aparelho');
+  if(needSetup()){showSetup();return;}
   render();
   pushInit();
 }
@@ -1228,6 +1372,166 @@ function showNoPerfil(){
       h('p',{class:'muted',style:'margin-top:6px'},'Esta conta ainda não foi liberada para nenhum perfil. Peça para o Arthur liberar e entre de novo.'),
       h('button',{class:'btn',type:'button',style:'margin-top:12px',onclick:logout},'Sair')));
   document.body.append(gateEl);
+}
+/* ---------- Questionário do primeiro login (perfil "eu") ---------- */
+function needSetup(){return DB.cur==='eu'&&!(DB.profiles.eu&&DB.profiles.eu.setup);}
+function fichaApi(respostas,gen){
+  var body=JSON.stringify({respostas:respostas,gen:gen});
+  var go=function(){
+    if(!sess)return Promise.reject(new Error('sem sessão'));
+    return fetch('/api/ficha',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+sess.access_token},body:body});
+  };
+  var pre=sess&&sess.expires_at-60<Date.now()/1000?refreshSess():Promise.resolve();
+  return pre.then(go).then(function(r){return r.status===401?refreshSess().then(go):r;}).then(function(r){
+    return r.json().catch(function(){return {};}).then(function(j){
+      if(!r.ok||!j.plan){var e=new Error(typeof j.error==='string'?j.error:'Não deu para montar a ficha agora. Tente de novo.');e.user=true;throw e;}
+      return j;
+    });
+  }).catch(function(e){
+    if(e&&e.user)throw e;
+    throw new Error(!sess?'Sua sessão expirou. Saia e entre de novo.':'Sem conexão para montar a ficha. Confira a internet e tente de novo.');
+  });
+}
+function qChips(k,st,multi,max,onch){
+  var box=h('div',{class:'chips',role:'group'});
+  function paint(){Array.prototype.forEach.call(box.children,function(b,i){var v=Q[k][i][0];b.setAttribute('aria-pressed',String(multi?st[k].indexOf(v)>=0:st[k]===v));});}
+  Q[k].forEach(function(o){
+    box.append(h('button',{type:'button',class:'chip','aria-pressed':'false',onclick:function(){
+      if(multi){var i=st[k].indexOf(o[0]);if(i>=0)st[k].splice(i,1);else{st[k].push(o[0]);if(max&&st[k].length>max)st[k].shift();}}
+      else st[k]=o[0];
+      paint();if(onch)onch();
+    }},o[1]));
+  });
+  paint();return box;
+}
+function qField(legend,ctl,hint){return h('fieldset',null,h('legend',null,legend),ctl,hint?h('p',{class:'hint'},hint):null);}
+var Q_NOMES={sexo:'sexo',rotina:'rotina',experiencia:'experiência',foco:'foco',dias:'dias por semana',tempo:'tempo por treino',local:'onde treina'};
+function qFalta(st,campos){return campos.filter(function(k){return st[k]==null||st[k]==='';}).map(function(k){return Q_NOMES[k]||k;});}
+function qRespostas(st,exp){return {rotina:st.rotina,experiencia:exp||st.experiencia,foco:st.foco,enfase:st.enfase.slice(),dias:st.dias,tempo:st.tempo,local:st.local,cuidados:st.cuidados.slice()};}
+function showSetup(){
+  hideGate();
+  var st={sexo:null,rotina:null,experiencia:null,foco:null,enfase:[],dias:null,tempo:null,local:null,cuidados:[]};
+  var msg=h('div',{class:'err',role:'alert'});
+  var nome=h('input',{type:'text',id:'q-nome',autocomplete:'given-name',maxlength:'30'});
+  var idade=h('input',{type:'number',id:'q-idade',inputmode:'numeric',min:'16',max:'90',step:'1'});
+  var alt=h('input',{type:'number',id:'q-alt',inputmode:'numeric',min:'120',max:'230',step:'1',placeholder:'170'});
+  var peso=h('input',{type:'number',id:'q-peso',inputmode:'decimal',min:'30',max:'300',step:'0.1',placeholder:'70'});
+  var go=h('button',{class:'btn',type:'button'},'Montar minha ficha');
+  go.onclick=function(){
+    msg.textContent='';
+    var s={nome:nome.value.trim(),idade:num(idade.value),sexo:st.sexo,alt:num(alt.value),peso:num(peso.value)};
+    var falta=qFalta(st,['sexo','rotina','experiencia','foco','dias','tempo','local']);
+    if(!s.nome)falta.unshift('nome');
+    if(s.idade==null||s.idade<16||s.idade>90){msg.textContent='Digite a idade em anos, entre 16 e 90.';idade.focus();return;}
+    if(s.alt==null||s.alt<120||s.alt>230){msg.textContent='Digite a altura em centímetros, por exemplo 170.';alt.focus();return;}
+    if(s.peso==null||s.peso<30||s.peso>300){msg.textContent='Digite o peso em kg, por exemplo 70,5.';peso.focus();return;}
+    if(falta.length){msg.textContent='Falta responder: '+falta.join(', ')+'.';return;}
+    s.idade=Math.round(s.idade);s.alt=Math.round(s.alt);s.peso=Math.round(s.peso*10)/10;s.r=qRespostas(st);s.gen=1;
+    go.disabled=true;go.textContent='O Forjinha está montando sua ficha…';
+    fichaApi(s.r,1).then(function(j){
+      var n=euSave(s,j);
+      if(!n)throw new Error('A ficha veio com algum problema. Tente de novo.');
+      S.start=today();
+      if(!S.body.length)S.body.push({d:today(),w:s.peso});
+      touch();
+      showFichaPronta(n,j.aviso);
+    }).catch(function(e){msg.textContent=e&&e.message||'Não deu certo. Tente de novo.';go.disabled=false;go.textContent='Montar minha ficha';});
+  };
+  gateEl=h('div',{class:'gate',role:'dialog','aria-modal':'true','aria-label':'Monte sua ficha'},
+    h('div',{class:'wrap qz'},
+      h('div',{class:'brand'},(function(){var l=h('div',{class:'logo','aria-hidden':'true'});l.innerHTML=FORJA_LOGO;return l;})(),
+        h('h1',null,'Boas-vindas ao Forja'),h('p',{class:'sub'},'Responda umas perguntas rápidas e o Forjinha monta um treino e uma dieta para você.')),
+      h('section',{class:'card'},h('h2',null,'Sobre você'),
+        h('label',null,'Como quer ser chamado no app',nome),
+        h('div',{class:'two'},h('label',null,'Idade',idade),h('label',null,'Altura (cm)',alt)),
+        h('label',null,'Peso (kg)',peso),
+        qField('Sexo',qChips('sexo',st),'Só para estimar as calorias.')),
+      h('section',{class:'card'},h('h2',null,'Sua rotina'),
+        qField('No dia a dia, você',qChips('rotina',st)),
+        qField('Com musculação, você',qChips('experiencia',st))),
+      h('section',{class:'card'},h('h2',null,'Seu objetivo'),
+        qField('Foco principal',qChips('foco',st)),
+        qField('Quer dar ênfase em alguma parte? (até 2)',qChips('enfase',st,true,2),'Pode deixar em branco.')),
+      h('section',{class:'card'},h('h2',null,'Seu treino'),
+        qField('Quantos dias por semana dá para treinar',qChips('dias',st)),
+        qField('Quanto tempo por treino',qChips('tempo',st)),
+        qField('Onde você vai treinar',qChips('local',st)),
+        qField('Tem dor ou cuidado com alguma região?',qChips('cuidados',st,true),'Deixe em branco se não tiver. A ficha tira os exercícios que mais forçam essas regiões, mas não substitui um profissional.'),
+        msg,go),
+      h('p',{class:'fine'},'Suas medidas ficam só na sua conta. Para montar a ficha, o Forjinha recebe só a rotina, o foco e onde você treina.')));
+  document.body.append(gateEl);
+}
+/* guarda as respostas e a ficha que veio do servidor no perfil "eu" */
+function euSave(s,j){
+  var n=normSetup({t:Date.now(),nome:s.nome,idade:s.idade,sexo:s.sexo,alt:s.alt,peso:s.peso,r:s.r,gen:s.gen,
+    plan:j?j.plan:s.plan,auto:j?j.auto:s.auto,resumo:j?j.resumo:s.resumo,dicas:j?j.dicas:s.dicas});
+  if(!n)return null;
+  if(!DB.profiles.eu)DB.profiles.eu=blank();
+  DB.profiles.eu.setup=n;
+  if(DB.cur==='eu'){S=DB.profiles.eu;useProfile('eu');}
+  touch();
+  return n;
+}
+function fichaAviso(av){
+  return av==='sem_chave'||av==='erro'||av==='limite'||av==='fora_das_opcoes'?'O Forjinha não conseguiu falar com a IA agora, então a ficha saiu pelas regras do app. Ela já está completa e você pode refazer depois pelo seu perfil.':'';
+}
+function showFichaPronta(n,av){
+  hideGate();
+  var list=h('ul',{class:'qd'});
+  Object.keys(n.plan).forEach(function(k){
+    var dias=n.week.filter(function(w){return w[1]===k;}).map(function(w){return w[0].toLowerCase();});
+    list.append(h('li',null,h('b',null,n.plan[k].name),' ('+dias.join(' e ')+'): '+n.plan[k].ex.length+' exercícios de '+n.plan[k].focus.toLowerCase()+'.'));
+  });
+  var t=fichaAviso(av);
+  gateEl=h('div',{class:'gate',role:'dialog','aria-modal':'true','aria-label':'Sua ficha está pronta'},
+    h('div',{class:'wrap'},
+      h('section',{class:'card'},h('h2',null,'Sua ficha está pronta'),
+        h('p',{style:'margin-top:8px'},n.resumo),list,
+        n.dicas.length?h('ul',{class:'qd muted'},n.dicas.map(function(d){return h('li',null,d);})):null,
+        t?h('p',{class:'hint'},t):null,
+        h('p',{class:'hint'},'A dieta e as metas estão na aba Dieta. Foco, peso, dias e local dá para mudar depois no seu perfil.'),
+        h('button',{class:'btn',type:'button',style:'margin-top:14px;width:100%;min-height:48px',onclick:function(){done2();}},'Começar'))));
+  document.body.append(gateEl);
+}
+/* no perfil: quem é novo pode mudar foco, peso, rotina, ênfase, dias, tempo, local e cuidados */
+var euEd=null;
+var EU_TREINO=['foco','dias','tempo','local'];
+function fichaBox(){
+  var s=S.setup;
+  if(!euEd)euEd={peso:String(s.peso).replace('.',','),rotina:s.r.rotina,foco:s.r.foco,enfase:s.r.enfase.slice(),dias:s.r.dias,tempo:s.r.tempo,local:s.r.local,cuidados:s.r.cuidados.slice(),ask:false,busy:false,msg:''};
+  var e=euEd;
+  var muda=function(){var r=s.r;return EU_TREINO.some(function(k){return e[k]!==r[k];})||e.enfase.slice().sort().join()!==r.enfase.slice().sort().join()||e.cuidados.slice().sort().join()!==r.cuidados.slice().sort().join();};
+  var redo=function(){e.ask=false;e.msg='';paintSheet();};
+  var box=h('div',{class:'sg qz'},h('h3',null,'Sua ficha'));
+  if(PROFS.eu.resumo)box.append(h('p',{class:'muted'},PROFS.eu.resumo));
+  box.append(h('p',{class:'hint'},s.idade+' anos, '+PROFS.eu.hTxt+', '+qLabel('experiencia',s.r.experiencia).toLowerCase()+'. Idade, altura e experiência ficam como você respondeu no começo.'));
+  box.append(h('label',{for:'eu-peso'},'Peso (kg)',h('input',{type:'number',id:'eu-peso',inputmode:'decimal',min:'30',max:'300',step:'0.1',value:String(num(e.peso)!=null?num(e.peso):s.peso),oninput:function(ev){e.peso=ev.target.value;}})));
+  box.append(qField('No dia a dia, você',qChips('rotina',e,false,0,redo)));
+  box.append(qField('Foco principal',qChips('foco',e,false,0,redo)));
+  box.append(qField('Ênfase (até 2)',qChips('enfase',e,true,2,redo)));
+  box.append(qField('Dias por semana',qChips('dias',e,false,0,redo)));
+  box.append(qField('Tempo por treino',qChips('tempo',e,false,0,redo)));
+  box.append(qField('Onde você treina',qChips('local',e,false,0,redo)));
+  box.append(qField('Cuidados',qChips('cuidados',e,true,0,redo)));
+  var novo=muda();
+  if(e.msg)box.append(h('p',{class:'hint',role:'status'},e.msg));
+  if(novo&&e.ask)box.append(h('p',{class:'hint'},'O Forjinha vai montar uma ficha nova. As cargas da ficha atual ficam guardadas no histórico.'));
+  box.append(h('button',{class:'btn sm',type:'button',disabled:e.busy,style:'margin-top:8px',onclick:function(){
+    var w=num(e.peso);
+    if(w==null||w<30||w>300){e.msg='Digite o peso em kg, por exemplo 70,5.';paintSheet();return;}
+    w=Math.round(w*10)/10;
+    var r=qRespostas(e,s.r.experiencia),base={nome:s.nome,idade:s.idade,sexo:s.sexo,alt:s.alt,peso:w,r:r,gen:s.gen,plan:s.plan,auto:s.auto,resumo:s.resumo,dicas:s.dicas};
+    if(!muda()){if(!euSave(base,null)){e.msg='Não deu para salvar. Tente de novo.';paintSheet();return;}euEd=null;render();showToast('Metas da dieta atualizadas');return;}
+    if(!e.ask){e.ask=true;paintSheet();return;}
+    if(!sess){e.msg='Entre na conta para o Forjinha montar a ficha nova.';paintSheet();return;}
+    e.busy=true;e.msg='O Forjinha está montando sua ficha nova…';paintSheet();
+    base.gen=s.gen%9+1;
+    fichaApi(r,base.gen).then(function(j){
+      if(!euSave(base,j))throw new Error('A ficha veio com algum problema. Tente de novo.');
+      euEd=null;render();showToast(j.aviso?'Ficha nova pronta, montada pelas regras do app':'Ficha nova pronta');
+    }).catch(function(err){e.busy=false;e.ask=false;e.msg=err&&err.message||'Não deu certo. Tente de novo.';paintSheet();});
+  }},e.busy?'Montando…':novo?(e.ask?'Toque de novo para montar a ficha nova':'Salvar e montar ficha nova'):'Salvar'));
+  return box;
 }
 var gateEl=null;
 function hideGate(){if(gateEl){gateEl.remove();gateEl=null;}}
@@ -1304,6 +1608,7 @@ function initStore(){
     hideGate();
     if(NOPERFIL){showNoPerfil();return;}
     if(sess&&!LOCKED){showPerfilErr();return;}
+    if(needSetup()){showSetup();return;}
     render();
     pushInit();
   };
@@ -2356,6 +2661,7 @@ var fjBtn=h('button',{type:'button',class:'fj','aria-label':'Conversar com o For
 var acSt=h('div',{class:'as'});
 var acSw=h('div',{class:'sw',role:'group','aria-label':'Perfil'});
 Object.keys(PROFS).forEach(function(k){
+  if(k==='eu')return;
   acSw.append(h('button',{type:'button',class:'wb','data-p':k,onclick:function(){switchProfile(k);}},h('span',{class:'av','aria-hidden':'true'},PROFS[k].initial),PROFS[k].name));
 });
 var THK='forja-tema';
@@ -2429,7 +2735,7 @@ function openSheet(kind,opener){
 function closeSheet(){
   if(!sheet.kind)return;
   var op=sheet.opener;
-  sheet.kind=null;sheet.opener=null;
+  sheet.kind=null;sheet.opener=null;euEd=null;
   shBg.classList.remove('on');shEl.classList.remove('on');
   Object.keys(SHEET_BTN).forEach(function(k){SHEET_BTN[k].setAttribute('aria-expanded','false');});
   applyInert();
@@ -2453,6 +2759,7 @@ function sheetPerfil(){
     h('div',{class:'at'},h('strong',null,p.name),h('span',{class:'muted'},sess?acctEmail:'Sem conta: dados só neste aparelho'))));
   acSt.style.marginTop='10px';body.push(acSt);
   if(!LOCKED)body.push(h('div',{class:'sg'},h('h3',null,'Perfil'),acSw));
+  if(DB.cur==='eu'&&S.setup)body.push(fichaBox());
   var conta=h('div',{class:'sg'},h('h3',null,'Conta'));
   if(sess){
     var out=h('button',{class:'btn ghost sm',type:'button'},'Sair da conta');
@@ -2466,7 +2773,7 @@ function sheetPerfil(){
     conta.append(h('p',{class:'muted'},'Com uma conta, seus dados ficam salvos na nuvem e você conversa com o Forjinha.'),
       h('button',{class:'btn sm',type:'button',style:'margin-top:8px',onclick:function(){
         closeSheet();
-        showGate(function(){setStatus('Sincronizando…');sbSync().then(function(){setStatus(ref?'Salvo na sua conta':'Salvo só neste aparelho');render();},function(){setStatus('Não deu para sincronizar');});},function(){});
+        showGate(function(){setStatus('Sincronizando…');sbSync().then(function(){setStatus(ref?'Salvo na sua conta':'Salvo só neste aparelho');if(needSetup()){showSetup();return;}render();},function(){setStatus('Não deu para sincronizar');});},function(){});
       }},'Entrar ou criar conta'));
   }
   body.push(conta);
@@ -2683,7 +2990,7 @@ function askForjinha(q,ex){openSheet('chat');sendChat(q,ex);}
 /* resumo do perfil enviado ao Forjinha: treino e dieta, sem peso, idade ou medidas */
 function perfilTxt(){
   var p=PROFS[DB.cur],t=today(),r=R(t),key=AUTO[parse(t).getDay()],w=weekNo(t),L=[];
-  L.push('Nome: '+p.name+'. Objetivo: '+(p.gain?'ganhar massa muscular':'perder gordura e ganhar massa magra')+'.');
+  L.push('Nome: '+p.name+'. Objetivo: '+(p.obj||(p.gain?'ganhar massa muscular':'perder gordura e ganhar massa magra'))+'.');
   L.push('Metas diárias: '+GOAL.kcal+' kcal, '+GOAL.prot+' g de proteína, '+GOAL.carb+' g de carboidrato, '+GOAL.fat+' g de gordura, '+(GOAL.waterMl/1000)+' L de água, '+GOAL.steps+' passos.');
   L.push('Ciclo '+S.cyc.n+(w>=1&&w<=12?', semana '+w+' de 12':'')+'. Semana de treino: '+WEEK.map(function(d){var P=PLAN[d[1]];return d[0]+' '+(P?P.name:d[1]==='cardio'?'cardio':'descanso');}).join(', ')+'.');
   var P=PLAN[key];
