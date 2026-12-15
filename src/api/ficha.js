@@ -5,7 +5,7 @@
  * O Forjinha monta a ficha de treino de quem é novo no Forja, a partir do questionário
  * do primeiro login (ou de quando a pessoa muda o foco, os dias, o local ou os cuidados).
  *
- * Corpo: { respostas: { rotina, experiencia, foco, enfase[], dias, tempo, local, cuidados[] }, gen? }
+ * Corpo: { respostas: { rotina, experiencia, foco[] (ou um foco só), enfase[], dias, tempo, local, cuidados[] }, gen? }
  * Cabeçalho: Authorization: Bearer <token da sessão do Supabase>
  * Resposta: { plan, auto, week, chips, resumo, dicas, fonte: "gemini" | "misto" | "regras", aviso? }
  *

@@ -68,3 +68,21 @@ test('setup inválido ou incompleto não entra', () => {
   assert.strictEqual(ok.nome, 'bAna/b');
   assert.strictEqual(ok.auto[2], 'rest');
 });
+
+test('mais de um foco: metas pela média, foco antigo como texto continua valendo', () => {
+  const c = carrega();
+  const um = c.calcMetas(BASE);
+  const dois = c.calcMetas({ ...BASE, r: { ...R, foco: ['emagrecer', 'massa'] } });
+  /* ajuste médio de -5%: menos corte que só perder gordura, sem o teto de quem só quer massa */
+  assert.ok(dois.kcal > um.kcal && dois.kcal < dois.tdee, dois.kcal + ' ' + dois.tdee);
+  assert.strictEqual(dois.max, undefined);
+  assert.strictEqual(dois.prot, 140, 'proteína pelo foco que pede mais');
+  const plano = { A: { name: 'A', ex: [{ id: 'u1a1', n: 'x', s: 3, r: '10' }] } };
+  const velho = c.normSetup({ ...BASE, plan: plano });
+  assert.deepStrictEqual(Array.from(velho.r.foco), ['emagrecer']);
+  const novo = c.normSetup({ ...BASE, r: { ...R, foco: ['saude', 'massa', 'massa', 'voar'] }, plan: plano });
+  assert.deepStrictEqual(Array.from(novo.r.foco), ['massa', 'saude']);
+  assert.strictEqual(c.normSetup({ ...BASE, r: { ...R, foco: [] }, plan: plano }), null);
+  c.applyEu(novo);
+  assert.match(c.PROFS.eu.intro, /Foco: ganhar massa muscular e saúde e disposição/);
+});

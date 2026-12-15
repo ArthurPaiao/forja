@@ -137,3 +137,27 @@ test('API da ficha: só POST e só logado', async () => {
   await handler({ method: 'POST', headers: {}, body: { respostas: BASE } }, r2);
   assert.equal(r2.statusCode, 401);
 });
+
+test('mais de um foco: lista na ordem fixa e ficha que junta os focos', async () => {
+  const { esquema, divisao } = require('../src/lib/forjinha/ficha');
+  const v = validate({ respostas: { ...BASE, foco: ['forca', 'emagrecer', 'forca', 'voar'] } });
+  assert.equal(v.ok, true);
+  assert.deepEqual(v.value.respostas.foco, ['emagrecer', 'forca']);
+  assert.deepEqual(validate({ respostas: { ...BASE, foco: 'massa' } }).value.respostas.foco, ['massa']);
+  assert.equal(validate({ respostas: { ...BASE, foco: [] } }).ok, false);
+  assert.equal(validate({ respostas: { ...BASE, foco: ['voar'] } }).ok, false);
+
+  const inter = { ...BASE, experiencia: 'intermediario' };
+  const e = esquema({ ...inter, foco: ['emagrecer', 'forca'] });
+  assert.equal(e.main, '5 a 8', 'o principal fica com a faixa da força');
+  assert.equal(e.acc, '12 a 15', 'os acessórios ficam com a faixa de quem quer perder gordura');
+  assert.equal(e.sMain, 4);
+  assert.deepEqual(divisao({ ...inter, foco: ['emagrecer', 'saude'] }), ['fullA', 'fullB', 'fullC']);
+  assert.deepEqual(divisao({ ...inter, foco: ['emagrecer', 'massa'] }), ['push', 'pull', 'legs']);
+
+  const q = validate({ respostas: { ...inter, foco: ['massa', 'definir'] } }).value;
+  const f = await gerarFicha(q, { apiKey: '' });
+  assert.ok(f.week.some((w) => w[1] === 'cardio'), 'definir pede cardio mesmo junto com massa');
+  assert.match(f.resumo, /ganhar massa muscular e definir o corpo/);
+  assert.match(userTurn(q.respostas, modelo(q.respostas)), /Foco: ganhar massa muscular e definir o corpo/);
+});
